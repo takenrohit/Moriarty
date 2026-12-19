@@ -20,7 +20,6 @@ public final class InvestigationContext {
     private final Instant windowStart;
     private final Instant windowEnd;
     private final Instant deadline;
-    private final String traceId;
     private final AtomicReference<String> traceId;
     private final String alertEvidenceId;
     private final Instant anchor;
@@ -85,7 +84,6 @@ public final class InvestigationContext {
         this.windowStart = Objects.requireNonNull(windowStart, "windowStart");
         this.windowEnd = Objects.requireNonNull(windowEnd, "windowEnd");
         this.deadline = Objects.requireNonNull(deadline, "deadline");
-        this.traceId = Objects.requireNonNull(traceId, "traceId");
         this.traceId = new AtomicReference<>(Objects.requireNonNull(traceId, "traceId"));
         this.alertEvidenceId = Objects.requireNonNull(alertEvidenceId, "alertEvidenceId");
         this.anchor = Objects.requireNonNull(anchor, "anchor");
@@ -119,7 +117,6 @@ public final class InvestigationContext {
     }
 
     public String traceId() {
-        return traceId;
         return traceId.get();
     }
 
@@ -183,11 +180,18 @@ public final class InvestigationContext {
 
     @Override
     public String toString() {
-        return "InvestigationContext[incidentId=" + incidentId + ", windowStart=" + windowStart
-                + ", windowEnd=" + windowEnd + ", deadline=" + deadline + ", traceId=" + traceId
-                + ", windowEnd=" + windowEnd + ", deadline=" + deadline + ", traceId=" + traceId.get()
-                + ", anchor=" + anchor + ", scenario=" + scenario + ", budget=" + budget + ", used=" + used.get()
-                + ", budgetExhausted=" + budgetExhausted.get() + ", accepting=" + accepting.get()
-                + ", maxLlmTokens=" + maxLlmTokens + ", llmTokens=" + llmTokens.get() + "]";
+        return "InvestigationContext[incidentId=" + incidentId
+                + ", windowStart=" + windowStart
+                + ", windowEnd=" + windowEnd
+                + ", deadline=" + deadline
+                + ", traceId=" + traceId.get()
+                + ", anchor=" + anchor
+                + ", scenario=" + scenario
+                + ", budget=" + budget
+                + ", used=" + used.get()
+                + ", budgetExhausted=" + budgetExhausted.get()
+                + ", accepting=" + accepting.get()
+                + ", maxLlmTokens=" + maxLlmTokens
+                + ", llmTokens=" + llmTokens.get() + "]";
     }
 }
